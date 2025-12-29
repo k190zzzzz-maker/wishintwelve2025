@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>把十二個願望 一起吃掉 🎆</title>
+  <style>
+    /* Pantone 11-4201 背景與 Pantone Warm Gray 10C 文字 */
+    :root {
+      --bg-color: #F0EEE9;
+      --text-color: #535255;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 15px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+      /* 增加頂部間距以放置天氣方塊 */
+      padding-top: 10px;
+    }
+
+    /* 右上角正方形天氣區塊 - 優化定位避免擋到標題 */
+    .weather-box {
+      position: absolute;
+      top: -5px; /* 向上移動 */
+      right: 0;
+      width: 75px;
+      height: 75px;
+      background-color: var(--white);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      z-index: 100;
+    }
+
+    .weather-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+    }
+
+    .weather-icon { font-size: 1.6rem; margin-bottom: 2px; }
+    .weather-temp { font-size: 0.9rem; font-weight: bold; margin-bottom: 1px; }
+    .weather-desc { font-size: 0.6rem; letter-spacing: 0.5px; opacity: 0.8; }
+
+    header {
+      text-align: center;
+      /* 確保標題與頂部有足夠空間，且不會與天氣重疊 */
+      padding: 85px 10px 20px 10px; 
+    }
+
+    h1 { font-size: 1.4rem; margin: 0; word-break: keep-all; }
+    .subtitle { font-size: 0.9rem; margin-top: 5px; }
+    .date-sub { font-size: 0.8rem; opacity: 0.7; }
+
+    /* 白色選單卡片與導航鈕 */
+    .white-card, .nav-btn {
+      background-color: var(--white) !important;
+      border-radius: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    details { overflow: hidden; }
+    summary {
+      padding: 18px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: bold;
+    }
+    summary::-webkit-details-marker { display: none; }
+
+    .content {
+      padding: 0 18px 18px 18px;
+      font-size: 1rem;
+    }
+
+    /* 倒數計時區：三段獨立排版 */
+    .countdown-group { margin-bottom: 25px; }
+    .row-block { padding: 18px; text-align: center; font-weight: bold; }
+    .timer-label { font-size: 0.85rem; opacity: 0.8; display: block; margin-bottom: 5px; }
+    #timer { font-size: 1.5rem; font-weight: bold; }
+
+    /* 導航按鈕 */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      flex: 1 1 45%;
+      padding: 15px 5px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--text-color);
+      font-size: 1rem;
+    }
+
+    .tab-content { display: none; }
+    .active { display: block; }
+
+    /* 內部樣式修正 */
+    .dashed-line { border-top: 1px dashed #ccc; width: 80%; margin: 20px auto; }
+    .center-text { text-align: center; font-weight: bold; }
+    .section-title { text-align: center; margin: 30px 0 20px 0; }
+    .warning { text-align: center; color: #a34e4e; font-weight: bold; margin-top: 25px; }
+    hr { border: 0; border-top: 1px solid #eee; margin: 15px 0; }
+    p { margin: 8px 0; }
+
+    /* 手機版適應性微調 */
+    @media (max-width: 480px) {
+      .weather-box {
+        width: 70px;
+        height: 70px;
+      }
+      header {
+        padding-top: 75px;
+      }
+      h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="weather-box">
+    <div class="weather-content">
+      <div class="weather-icon">☀️</div>
+      <div class="weather-temp">18°C</div>
+      <div class="weather-desc">SUNNY</div>
+    </div>
+  </div>
+
+  <header>
+    <h1>把十二個願望 一起吃掉 🎆</h1>
+    <p class="subtitle">把時間嚼慢一點 ⏳</p>
+    <p class="date-sub">2025.12.31—2026.1.1 📅</p>
+  </header>
+
+  <details class="white-card">
+    <summary>旅遊宣誓 📜</summary>
+    <div class="content">
+      <p>🕒 • 不遲到，當個有時間觀念的人。</p>
+      <p>🤝 • 不抱怨、不喊累，尊重行程安排。</p>
+      <p>🤍 • 不吵架、不發生衝突，個人恩怨留到玩完後再解決。</p>
+    </div>
+  </details>
+
+  <div class="countdown-group">
+    <div class="white-card row-block">🕒 12/31 早上 10:00 出發</div>
+    <div class="white-card row-block">
+      <span class="timer-label">⏳ 距離出發時間倒數</span>
+      <div id="timer">計算中...</div>
+    </div>
+    <div class="white-card row-block">🏍️ 從基隆沿北部濱海公路騎行至礁溪</div>
+  </div>
+
+  <div class="tab-nav">
+    <button class="nav-btn" onclick="openTab('hotel')">🏨 飯店資訊</button>
+    <button class="nav-btn" onclick="openTab('itinerary')">🗓️ 行程安排</button>
+    <button class="nav-btn" onclick="openTab('checklist')">📝 行前清單</button>
+    <button class="nav-btn" onclick="openTab('games')">🎮 派對遊戲</button>
+  </div>
+
+  <div id="hotel" class="tab-content">
+    <h2 class="section-title">飯店資訊 🏨</h2>
+    <details class="white-card">
+      <summary>房型說明 🏠</summary>
+      <div class="content">
+        <p>📏 • 面積：11.5坪</p>
+        <p>🛏️ • 床型：一大床一小床 ( 150 X 200 CM X 1 、120X 200 CM X 1)</p>
+        <p>👨‍👩‍👧 • 人數：3人</p>
+        <p>💰 • 房價：$5000/晚</p>
+        <p>👤 • 個人：$1666/人</p>
+        <hr>
+        <details><summary>客房設備 🚿</summary>
+          <div class="content">
+            <p>☁️ 高級羽絨被 / 羽絨枕</p>
+            <p>🛀 獨立泡湯池</p>
+            <p>🚿 獨立淋浴間</p>
+            <p>🚽 免治馬桶</p>
+            <p>💨 吹風機</p>
+            <p>🧼 高級盥洗備品(不含一次性備品)</p>
+          </div>
+        </details>
+        <details><summary>客房設施 📺</summary>
+          <div class="content">
+            <p>📺 LED液晶平面電視</p>
+            <p>🧊 冰箱</p>
+            <p>☕ 自動煮沸熱水瓶</p>
+            <p>🔑 晶片式安全感應門鎖</p>
+            <p>🔌 主電源控制系統</p>
+          </div>
+        </details>
+        <details><summary>飲品小點 🍵</summary>
+          <div class="content">
+            <p>🍵 茶包</p>
+            <p>☕ 咖啡包</p>
+            <p>💧 礦泉水</p>
+          </div>
+        </details>
+        <details><summary>網路 📶</summary>
+          <div class="content"><p>📶 免費 WIFI</p></div>
+        </details>
+        <details><summary>其他服務 🛎️</summary>
+          <div class="content">
+            <p>🚐 接駁服務</p>
+            <p>🅿️ 免費停車</p>
+            <p>🚭 禁菸客房</p>
+            <p>🐾 禁止攜帶寵物</p>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="white-card">
+      <summary>飯店設施 🎡</summary>
+      <div class="content">
+        <details><summary>親子戲水區 🏊</summary><div class="content"><p>📢 ※山多利大飯店保有更改開放日、開放時間的權益，如遇有包場活動或其他臨時異動，請依屆時官網或現場公告為主。</p></div></details>
+        <details><summary>兒童新樂園 🎠</summary><div class="content"><p>🎈 適合親子共遊的歡樂園地。</p></div></details>
+        <details><summary>戶外ㄅㄨㄅㄨ車 🏎️</summary><div class="content"><p>🏁 適合親子共遊的歡樂園地。</p></div></details>
+        <details><summary>閱覽區 📚</summary><div class="content">
+          <p>📖 明亮的空間裡，散發著書香與木質香氣。</p>
+          <p>📜 各類宜蘭文學及各式書報雜誌以及各式棋類遊戲</p>
+          <p>🤝 提供住宿房客閱覽及體驗下棋對奕之趣。</p>
+        </div></details>
+        <details><summary>露天泡腳池 ♨️</summary><div class="content"><p>🦶 飯店前的戶外泡腳池，是提供給下榻的旅客最佳放鬆心情的地方。</p></div></details>
+        <details><summary>觀景露台 🌌</summary><div class="content">
+          <p>🌅 在此，白天您可以俯瞰蘭陽平原千變姿態、遠眺龜山島萬種風情；</p>
+          <p>🌃 夜晚，抬頭即可仰望星光閃爍、低頭便飽覽夜景美麗燈火。</p>
+        </div></details>
+        <details><summary>休閒遊憩 💪</summary><div class="content"><p>🏋️ 本飯店備有數種健身器材，是假期中舒緩筋骨的好去處。</p></div></details>
+        <details><summary>龍錦漁池 🐟</summary><div class="content">
+          <p>🌲 我們大量的種植五葉松、黑松、美國水松、竹柏、櫻花、七里香、樹葡萄以及各式茶花</p>
+          <p> Fountain 入口旁的龍錦漁池及原木座椅提供予您欣賞自然之美的專屬位置。</p>
+        </div></details>
+      </div>
+    </details>
+  </div>
+
+  <div id="itinerary" class="tab-content active">
+    <h2 class="section-title">12/31行程 🗓️</h2>
+    <div class="dashed-line"></div>
+    <p class="center-text">早上 10:00 準時出發 🏍️</p>
+    <details class="white-card"><summary>第一站📍灆咖啡 ☕</summary><div class="content">
+      <p>📍 地址：261宜蘭縣頭城鎮濱海路七段350號</p>
+      <p>💰 低消：$150/人</p>
+      <p>⏳ 時間：停留1小時</p>
+    </div></details>
+    <details class="white-card"><summary>第二站📍正好鮮肉小籠包 🥟</summary><div class="content">
+      <p>📍 地址：262宜蘭縣礁溪鄉仁愛路122號</p>
+      <p>💰 費用：$100/籠</p>
+      <p>⏳ 時間：停留30分鐘</p>
+    </div></details>
+    <details class="white-card"><summary>第三站📍山多利大飯店check in 🏨</summary><div class="content">
+      <p>📍 地址：262宜蘭縣礁溪鄉興農路291巷1號</p>
+      <p>🔑 15:00才可入住</p>
+    </div></details>
+    <div class="dashed-line"></div>
+    <p class="center-text">休息3小時 😴</p>
+    <details class="white-card"><summary>第四站📍清溝夜市吃吃喝喝 🍢</summary><div class="content">
+      <p>📍 地址：269宜蘭縣冬山鄉清溝路153號</p>
+      <p>⏳ 時間：停留2小時</p>
+    </div></details>
+    <p class="warning">⚠️ 提醒 22:00前要趕回飯店跨年！！ 🎆</p>
+    <p class="center-text">🍻 記得買酒/下酒菜/仙女棒 🎇</p>
+
+    <h2 class="section-title">1/1行程 🗓️</h2>
+    <details class="white-card"><summary>🥯 8:00起床吃早餐 🍳</summary><div class="content"><p>☕ 早餐時段7:00-10:00</p></div></details>
+    <div class="dashed-line"></div>
+    <p class="center-text">10:30準時退房 🔑</p>
+    <details class="white-card"><summary>第一站📍蘭陽動植物王國 🦄</summary><div class="content">
+      <p>📍 地址：263宜蘭縣壯圍鄉紅葉路62-13號</p>
+      <p>🎟️ 門票：$280/人</p>
+      <p>⏳ 時間：停留2小時</p>
+    </div></details>
+    <details class="white-card"><summary>第二站📍泰烤魚餐廳 🐟</summary><div class="content">
+      <p>📍 地址：262宜蘭縣礁溪鄉白雲一路28巷1之2號</p>
+      <p>💵 人均：$400-600</p>
+      <p>⏳ 時間：停留2小時</p>
+      <p>🍱 有多人套餐可供選擇 合菜均分</p>
+    </div></details>
+    <details class="white-card"><summary>第三站📍奕順軒-礁溪店 🍞</summary><div class="content">
+      <p>📍 地址：262宜蘭縣礁溪鄉礁溪路五段96號</p>
+      <p>⏳ 時間：停留1小時</p>
+      <p>🎁 購買伴手禮</p>
+    </div></details>
+  </div>
+
+  <div id="checklist" class="tab-content">
+    <h2 class="section-title">行前清單 📝</h2>
+    <details class="white-card"><summary>文件與金錢 💵</summary><div class="content">
+      <p>💰 • 現金建議預備＄３０００以上</p>
+      <p>🪪 • 身分證/健保卡</p>
+    </div></details>
+    <details class="white-card"><summary>衣物與配件 👕</summary><div class="content">
+      <p>👗 • 換洗衣物 (上衣、褲子、內衣、襪子、睡衣)</p>
+      <p>☔ • 外套、雨具 (雨傘、雨衣)</p>
+      <p>👟 • 鞋子 (運動鞋、拖鞋)</p>
+      <p>🧣 • 帽子、太陽眼鏡、圍巾</p>
+      <p>🏊 • 泳衣 (若有水上活動)</p>
+    </div></details>
+    <details class="white-card"><summary>盥洗與個人用品 🧴</summary><div class="content">
+      <p>🪥 • 牙刷、牙膏、毛巾</p>
+      <p>🧼 • 洗面乳、洗髮精、沐浴乳 (旅行裝)</p>
+      <p>✨ • 保養品、化妝品、防曬乳</p>
+      <p>🧻 • 衛生棉、衛生紙、濕紙巾</p>
+      <p>👁️ • 隱形眼鏡、眼藥水</p>
+    </div></details>
+    <details class="white-card"><summary>3C與電子產品 🔌</summary><div class="content">
+      <p>📱 • 手機、充電器、充電線、行動電源</p>
+      <p>🎧 • 耳機、相機及配件 (若需要)</p>
+    </div></details>
+    <details class="white-card"><summary>藥品與健康 💊</summary><div class="content">
+      <p>🩺 • 個人常備藥 (感冒藥、腸胃藥、止痛藥)</p>
+      <p>🦟 • 防蚊液、OK繃、小型急救包、口罩</p>
+    </div></details>
+    <details class="white-card"><summary>其他 🎒</summary><div class="content">
+      <p>🍶 • 水壺</p>
+      <p>🍴 • 環保餐具</p>
+      <p>💤 • 眼罩</p>
+      <p>👂 • 耳塞</p>
+    </div></details>
+  </div>
+
+  <div id="games" class="tab-content">
+    <h2 class="section-title">遊戲 🎮</h2>
+    <details class="white-card">
+      <summary>害你在心口難開 🙊</summary>
+      <div class="content">
+        <p>📖 遊戲玩法</p>
+        <p>🃏 1.準備卡片：每人抽一張卡片，用頭帶（或直接額頭）綁在額頭，自己看不到，但其他人看得到卡片上的「禁忌指令」。</p>
+        <p>🗣️ 2.開始聊天：隨意聊天，但要裝作若無其事，試圖引誘其他人說出或做出他們頭上卡片的指令。</p>
+        <p>💥 3.中招處理：被引誘的玩家若說出或做出卡片指令，就中招，通常要接受懲罰（如喝酒、淘汰）並拿掉卡片，換新卡。玩家也可以嘗試猜自己額頭上的指令，猜對可反罰他人，猜錯則自罰。</p>
+        <p>🏆 4.贏家：遊戲持續進行，最後剩下還沒被引誘出局或完成所有指令的玩家獲勝。</p>
+      </div>
+    </details>
+    <details class="white-card">
+      <summary>我有你沒有/我從來沒有 🙅</summary>
+      <div class="content">
+        <p>📖 遊戲玩法</p>
+        <p>🍺 1.「我有你沒有」就是玩家講述一個自己有的（例：我有老婆），那沒有的人就要喝一杯。</p>
+        <p>🍷 2.「我從未有過」則是相反，玩家講述自己從未做過什麼（例：我從來沒有看過阿凡達），做過的人喝。</p>
+        <p>✌️ 友情提示：以剪刀石頭布分配順序，出題者可自由選擇要我有你沒有或我從來沒有。</p>
+      </div>
+    </details>
+    <details class="white-card">
+      <summary>果園菜園動物園 🍎</summary>
+      <div class="content">
+        <p>📖 遊戲玩法</p>
+        <p>🗺️ 1.設定主題：由主持人決定一個主題，例如「台灣縣市」。</p>
+        <p>👏 2.拍手喊口號：大家拍手打節拍，同時喊：「果園菜園動物園！」。</p>
+        <p>🥦 3.出題與回答：第一個人喊：「菜園！」大家輪流說出「菜園」裡的東西，例如：高麗菜、番茄、地瓜等，不能重複。說不出來、喊錯或不合拍的人就輸了，接受懲罰（通常是喝酒）。</p>
+        <p>🐒 4.換主題：可以換成「果園」（水果、果樹）或「動物園」（動物）等，或自訂主題。</p>
+      </div>
+    </details>
+    <details class="white-card">
+      <summary>兩個事實一個謊言 🤫</summary>
+      <div class="content">
+        <p>📖 遊戲玩法</p>
+        <p>✨ 由「一個人的自我揭露」開始遊戲，每個人輪流分享關於自己的「兩個事實、一個謊言」，例如：「我的童年在嘉義度過（事實）、我曾經去過冰島（謊言）、我最長的戀情維持了4年（事實）。」</p>
+        <p>🥃 緊接著由發言者左邊的人來猜測哪些以上的陳述哪兩個屬實、哪一個為謊言，猜錯了就要喝一杯。</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  // 分頁切換功能
+  function openTab(id) {
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // 12/31 10:00 倒數計時功能
+  const targetDate = new Date("2025/12/31 10:00:00").getTime();
+  
+  const timerInterval = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      clearInterval(timerInterval);
+      document.getElementById("timer").innerHTML = "我們出發囉！🏍️💨";
+      return;
+    }
+
+    const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("timer").innerHTML = d + "天 " + h + "時 " + m + "分 " + s + "秒";
+  }, 1000);
+</script>
+
+</body>
+</html>
